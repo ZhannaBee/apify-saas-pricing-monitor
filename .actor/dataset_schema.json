@@ -1,0 +1,104 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "domain": {
+            "type": "string",
+            "title": "Domain"
+        },
+        "status": {
+            "type": "string",
+            "title": "Status"
+        },
+        "changes_detected": {
+            "type": "boolean",
+            "title": "Changes Detected"
+        },
+        "is_first_run": {
+            "type": "boolean",
+            "title": "Baseline Run"
+        },
+        "pricing_url": {
+            "type": "string",
+            "title": "Pricing URL"
+        },
+        "changelog_url": {
+            "type": "string",
+            "title": "Changelog URL"
+        },
+        "plan_count": {
+            "type": "integer",
+            "title": "Plans Found"
+        },
+        "changelog_count": {
+            "type": "integer",
+            "title": "Releases Found"
+        },
+        "snapshot_hash": {
+            "type": "string",
+            "title": "Snapshot Hash"
+        },
+        "checked_at": {
+            "type": "string",
+            "title": "Checked At (UTC)"
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Monitoring Overview",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "status",
+                    "changes_detected",
+                    "is_first_run",
+                    "plan_count",
+                    "changelog_count",
+                    "pricing_url",
+                    "changelog_url",
+                    "checked_at"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": {
+                        "label": "Company",
+                        "format": "text"
+                    },
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "changes_detected": {
+                        "label": "Changes?",
+                        "format": "boolean"
+                    },
+                    "is_first_run": {
+                        "label": "First Run",
+                        "format": "boolean"
+                    },
+                    "plan_count": {
+                        "label": "Plans",
+                        "format": "number"
+                    },
+                    "changelog_count": {
+                        "label": "Releases",
+                        "format": "number"
+                    },
+                    "pricing_url": {
+                        "label": "Pricing Page",
+                        "format": "link"
+                    },
+                    "changelog_url": {
+                        "label": "Changelog Page",
+                        "format": "link"
+                    },
+                    "checked_at": {
+                        "label": "Checked At",
+                        "format": "date"
+                    }
+                }
+            }
+        }
+    }
+}

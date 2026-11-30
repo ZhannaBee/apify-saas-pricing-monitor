@@ -1,0 +1,73 @@
+{
+    "title": "B2B SaaS Pricing & Changelog Diff Monitor Input",
+    "description": "Monitor competitor SaaS pricing pages and changelogs with automatic path discovery, structured extraction, and persistent delta diff detection.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "targets": {
+            "title": "Competitor Domains or URLs",
+            "type": "array",
+            "description": "List of B2B SaaS domains (e.g. linear.app, resend.com) or explicit /pricing and /changelog URLs. Domains automatically discover pricing and changelog endpoints.",
+            "editor": "stringList",
+            "prefill": [
+                "linear.app",
+                "resend.com"
+            ],
+            "items": {
+                "type": "string"
+            }
+        },
+        "includePricing": {
+            "title": "Monitor Pricing Pages",
+            "type": "boolean",
+            "description": "Discover and extract structured pricing plans (monthly/annual prices, currency, billing unit, features).",
+            "default": true
+        },
+        "includeChangelog": {
+            "title": "Monitor Changelogs & Releases",
+            "type": "boolean",
+            "description": "Discover and extract recent changelog/release entries (date, version, title, summary).",
+            "default": true
+        },
+        "maxChangelogEntries": {
+            "title": "Max Changelog Entries per Company",
+            "type": "integer",
+            "description": "Maximum number of latest changelog or release items to extract per company.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "stateStoreName": {
+            "title": "Snapshot Key-Value Store Name",
+            "type": "string",
+            "description": "Named Apify Key-Value Store used to persist baseline snapshots across scheduled runs for delta diff tracking. Leave default to persist state automatically.",
+            "editor": "textfield",
+            "default": "saas-monitor-snapshots"
+        },
+        "onlyPushChanges": {
+            "title": "Only Output Companies With Detected Changes",
+            "type": "boolean",
+            "description": "When enabled, dataset output only includes companies where pricing or changelog changes were detected since the previous snapshot.",
+            "default": false
+        },
+        "timeoutSeconds": {
+            "title": "HTTP Request Timeout (Seconds)",
+            "type": "number",
+            "description": "Maximum time to wait for each HTTP request.",
+            "default": 15,
+            "minimum": 3,
+            "maximum": 60
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrent Companies",
+            "type": "integer",
+            "description": "Maximum number of competitor domains processed concurrently.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20
+        }
+    },
+    "required": [
+        "targets"
+    ]
+}

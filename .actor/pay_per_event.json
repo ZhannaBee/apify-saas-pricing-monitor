@@ -1,0 +1,7 @@
+{
+    "company-monitored": {
+        "eventTitle": "Company monitored",
+        "eventDescription": "Charged once per successfully monitored B2B SaaS company (includes automatic pricing & changelog discovery, deterministic structured extraction, and persistent delta diff analysis).",
+        "eventPriceUsd": 0.01
+    }
+}

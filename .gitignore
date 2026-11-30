@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.pytest_tmp/
+storage/
+apify_storage/
+.saas_monitor_state.json
+.env
+.DS_Store
+Thumbs.db
+

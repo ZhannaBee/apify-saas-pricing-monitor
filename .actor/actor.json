@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "b2b-saas-pricing-changelog-monitor",
+    "title": "B2B SaaS Pricing & Changelog Diff Monitor",
+    "description": "Fast HTTP-only B2B SaaS competitive intelligence monitor. Extracts structured pricing tiers and latest changelog releases with deterministic delta diff tracking across runs — zero LLM cost.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "dockerfile": "../Dockerfile",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}

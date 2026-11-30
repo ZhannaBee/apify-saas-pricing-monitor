@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp/
+storage/
+.saas_monitor_state.json
+tests/
+scripts/
+.git/
