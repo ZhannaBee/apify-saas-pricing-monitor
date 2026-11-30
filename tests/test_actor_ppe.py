@@ -181,13 +181,46 @@ def test_apify_actor_config_schemas_valid() -> None:
     root = Path(__file__).resolve().parent.parent
     actor_json = json.loads((root / ".actor" / "actor.json").read_text(encoding="utf-8"))
     input_schema = json.loads((root / ".actor" / "input_schema.json").read_text(encoding="utf-8"))
+    output_schema = json.loads((root / ".actor" / "output_schema.json").read_text(encoding="utf-8"))
     ppe_json = json.loads((root / ".actor" / "pay_per_event.json").read_text(encoding="utf-8"))
     dataset_schema = json.loads((root / ".actor" / "dataset_schema.json").read_text(encoding="utf-8"))
 
     assert actor_json["actorSpecification"] == 1
     assert actor_json["input"] == "./input_schema.json"
+    assert actor_json["output"] == "./output_schema.json"
+    assert actor_json["storages"]["dataset"] == "./dataset_schema.json"
+
     assert input_schema["schemaVersion"] == 1
     assert "targets" in input_schema["properties"]
+
+    assert output_schema["actorOutputSchemaVersion"] == 1
+    assert set(output_schema.keys()) <= {
+        "$schema",
+        "actorOutputSchemaVersion",
+        "title",
+        "description",
+        "properties",
+    }
+    assert "monitoringResults" in output_schema["properties"]
+    for prop in output_schema["properties"].values():
+        assert set(prop.keys()) <= {"title", "type", "description", "template"}
+        assert prop["type"] == "string"
+        assert "template" in prop
+    assert (
+        output_schema["properties"]["monitoringResults"]["template"]
+        == "{{links.apiDefaultDatasetUrl}}/items"
+    )
+    assert "overviewTable" in output_schema["properties"]
+    assert (
+        output_schema["properties"]["overviewTable"]["template"]
+        == "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    )
+
     assert PPE_EVENT_COMPANY_MONITORED in ppe_json
     assert ppe_json[PPE_EVENT_COMPANY_MONITORED]["eventPriceUsd"] > 0
+
     assert dataset_schema["actorSpecification"] == 1
+    assert dataset_schema["fields"]["type"] == "object"
+    assert "domain" in dataset_schema["fields"]["properties"]
+    assert "changes_detected" in dataset_schema["fields"]["properties"]
+    assert "overview" in dataset_schema["views"]

@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "B2B SaaS Pricing & Changelog Diff Monitor Output",
+    "description": "Structured competitor pricing plans, latest changelog releases, snapshot hashes, and Run-over-Run delta diff reports stored in the default dataset.",
+    "properties": {
+        "monitoringResults": {
+            "type": "string",
+            "title": "Monitoring & Diff Results",
+            "description": "Full JSON dataset containing structured pricing plans, changelog releases, and delta diff reports for all monitored SaaS companies.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "overviewTable": {
+            "type": "string",
+            "title": "Overview Table View",
+            "description": "Concise tabular overview highlighting domain status, changes_detected flag, plan counts, and release counts.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        }
+    }
+}

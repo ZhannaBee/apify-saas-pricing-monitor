@@ -1,46 +1,73 @@
 {
     "actorSpecification": 1,
     "fields": {
-        "domain": {
-            "type": "string",
-            "title": "Domain"
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "domain": {
+                "type": "string",
+                "title": "Domain",
+                "description": "Canonical monitored SaaS competitor domain."
+            },
+            "status": {
+                "type": "string",
+                "title": "Status",
+                "description": "Monitoring outcome (ok, ssrf_blocked, or fetch_failed)."
+            },
+            "changes_detected": {
+                "type": "boolean",
+                "title": "Changes Detected",
+                "description": "True when pricing, plans, features, or changelog releases changed since the previous snapshot."
+            },
+            "is_first_run": {
+                "type": "boolean",
+                "title": "Baseline Run",
+                "description": "True when this run created the initial baseline snapshot for the domain."
+            },
+            "pricing_url": {
+                "type": ["string", "null"],
+                "title": "Pricing URL"
+            },
+            "changelog_url": {
+                "type": ["string", "null"],
+                "title": "Changelog URL"
+            },
+            "plan_count": {
+                "type": "integer",
+                "title": "Plans Found"
+            },
+            "changelog_count": {
+                "type": "integer",
+                "title": "Releases Found"
+            },
+            "pricing_plans": {
+                "type": "array",
+                "title": "Pricing Plans"
+            },
+            "changelog_entries": {
+                "type": "array",
+                "title": "Changelog Entries"
+            },
+            "snapshot_hash": {
+                "type": ["string", "null"],
+                "title": "Snapshot Hash"
+            },
+            "diff": {
+                "type": "object",
+                "title": "Delta Diff Report"
+            },
+            "checked_at": {
+                "type": "string",
+                "title": "Checked At (UTC)"
+            }
         },
-        "status": {
-            "type": "string",
-            "title": "Status"
-        },
-        "changes_detected": {
-            "type": "boolean",
-            "title": "Changes Detected"
-        },
-        "is_first_run": {
-            "type": "boolean",
-            "title": "Baseline Run"
-        },
-        "pricing_url": {
-            "type": "string",
-            "title": "Pricing URL"
-        },
-        "changelog_url": {
-            "type": "string",
-            "title": "Changelog URL"
-        },
-        "plan_count": {
-            "type": "integer",
-            "title": "Plans Found"
-        },
-        "changelog_count": {
-            "type": "integer",
-            "title": "Releases Found"
-        },
-        "snapshot_hash": {
-            "type": "string",
-            "title": "Snapshot Hash"
-        },
-        "checked_at": {
-            "type": "string",
-            "title": "Checked At (UTC)"
-        }
+        "required": [
+            "domain",
+            "status",
+            "changes_detected",
+            "is_first_run",
+            "checked_at"
+        ]
     },
     "views": {
         "overview": {
