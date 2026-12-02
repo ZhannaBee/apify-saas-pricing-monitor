@@ -1,5 +1,10 @@
 # B2B SaaS Pricing & Changelog Diff Monitor
 
+> **Quick Links & Related Tools:**
+> - **Run on Apify Store:** [Apify SaaS Pricing Monitor](https://apify.com/heralded_bounty/apify-saas-pricing-monitor)
+> - **n8n & Make Automation Pack ($19):** [AI Competitor Pricing & Web Intel Pack on Gumroad](https://9413612092659.gumroad.com/l/znvqh)
+> - **CleanParse Web & Table Extractor API:** [RapidAPI](https://rapidapi.com/ZhannaBee/api/cleanparse-ai-web-table-extractor) · [GitHub](https://github.com/ZhannaBee/a2a-doc-extractor-api)
+
 **Fast, HTTP-only competitive intelligence for B2B SaaS teams — with deterministic Delta Diff tracking and $0 external LLM costs.**
 
 Track competitor pricing tiers, billing changes, new plans, and product changelog releases across your market automatically. Built for scheduled daily or weekly runs on Apify with persistent snapshot memory.
