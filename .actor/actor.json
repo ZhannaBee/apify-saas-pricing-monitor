@@ -1,8 +1,14 @@
 {
     "actorSpecification": 1,
     "name": "b2b-saas-pricing-changelog-monitor",
-    "title": "B2B SaaS Pricing & Changelog Diff Monitor",
-    "description": "Fast HTTP-only B2B SaaS competitive intelligence monitor. Extracts structured pricing tiers and latest changelog releases with deterministic delta diff tracking across runs — zero LLM cost.",
+    "title": "SaaS Pricing & Changelog Monitor — $0.01/company",
+    "description": "Monitor competitor SaaS pricing pages and changelogs with pure HTTP — no browsers, no LLM bills. Get structured plans, prices and release notes, plus run-over-run diffs that flag price hikes, new tiers and feature changes. $0.01 per company monitored.",
+    "seoTitle": "SaaS Pricing Page & Changelog Change Tracker",
+    "seoDescription": "Track competitor SaaS pricing pages & changelogs. HTTP-only Apify Actor extracts plans, prices and feature changes — pay per company, no LLM cost.",
+    "categories": [
+        "DEVELOPER_TOOLS",
+        "BUSINESS"
+    ],
     "version": "1.0",
     "buildTag": "latest",
     "meta": {
