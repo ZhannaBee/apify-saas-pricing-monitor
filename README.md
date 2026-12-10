@@ -1,8 +1,6 @@
 # SaaS Pricing & Changelog Monitor
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-2b1d8f.svg)](LICENSE)
-
-**Track competitor SaaS pricing pages and changelogs automatically — and see exactly what changed since last week. Pure HTTP, zero LLM cost, $0.01 per company.**
+**MIT licensed, open source.** Track competitor SaaS pricing pages and changelogs automatically — and see exactly what changed since last week. Pure HTTP, zero LLM cost, $0.01 per company.
 
 No headless browser. No OpenAI/Anthropic bill. No code to write. Paste competitor domains, schedule it, and get structured pricing plans, release notes, and a run-over-run diff that flags price hikes, new tiers, removed features, and new releases.
 
