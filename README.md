@@ -1,5 +1,7 @@
 # SaaS Pricing & Changelog Monitor
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-2b1d8f.svg)](LICENSE)
+
 **Track competitor SaaS pricing pages and changelogs automatically — and see exactly what changed since last week. Pure HTTP, zero LLM cost, $0.01 per company.**
 
 No headless browser. No OpenAI/Anthropic bill. No code to write. Paste competitor domains, schedule it, and get structured pricing plans, release notes, and a run-over-run diff that flags price hikes, new tiers, removed features, and new releases.
@@ -349,3 +351,9 @@ The snapshot store falls back to a local JSON file when the Actor runs outside t
 ## Support
 
 Open an issue on [GitHub](https://github.com/ZhannaBee/apify-saas-pricing-monitor/issues) or use the **Issues** tab on the Actor page — bug reports with the target domain and the returned record are answered fastest.
+
+## License
+
+Released under the [MIT License](LICENSE) — Copyright (c) 2026 Donghyun LEE. You may use, modify, and redistribute the code, including commercially, provided the copyright notice and permission notice are kept.
+
+The Actor's hosted version on the [Apify Store](https://apify.com/heralded_bounty/apify-saas-pricing-monitor) is billed pay-per-event by Apify; the source in this repository is free to self-host.
